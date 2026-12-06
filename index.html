@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UZS Pro — Jonli Valyuta Konverteri</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Orqa fon dekorativ elementlari -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Yuqori panel: Sarlavha, Sana va Tungi rejim -->
+    <header class="app-header">
+      <div>
+        <h1>UZS <span class="badge">PRO</span></h1>
+        <p id="rate-date" class="subtitle">Kurslar yuklanmoqda...</p>
+      </div>
+      <div class="header-actions">
+        <div class="language-toggle" role="group" aria-label="Til">
+          <button type="button" class="language-option active" data-language="uz" aria-pressed="true">UZ</button>
+          <button type="button" class="language-option" data-language="ru" aria-pressed="false">RU</button>
+        </div>
+        <input type="date" id="date-picker" title="Arxiv kurs sanasi" />
+        <button id="theme-toggle" class="icon-btn" type="button" title="Tungi/Kunduzgi rejim" aria-label="Tungi rejim">🌙</button>
+      </div>
+    </header>
+
+    <!-- Tezkor valyuta tugmalari -->
+    <div class="quick-chips" id="quick-chips">
+      <button type="button" class="chip active" data-ccy="USD">🇺🇸 USD</button>
+      <button type="button" class="chip" data-ccy="EUR">🇪🇺 EUR</button>
+      <button type="button" class="chip" data-ccy="RUB">🇷🇺 RUB</button>
+      <button type="button" class="chip" data-ccy="GBP">🇬🇧 GBP</button>
+      <button type="button" class="chip" data-ccy="KZT">🇰🇿 KZT</button>
+    </div>
+
+    <!-- Asosiy ikki tomonlama konverter -->
+    <div class="converter-box">
+      <div class="input-card">
+        <div class="card-top">
+          <label for="amount-from" data-i18n="amount">Miqdor</label>
+          <span id="name-from" class="ccy-fullname">AQSH dollari</span>
+        </div>
+        <div class="field-row">
+          <input type="text" id="amount-from" inputmode="decimal" value="100" placeholder="0.00" autocomplete="off" />
+          <button type="button" class="currency-selector" id="btn-from">
+            <span id="flag-from">🇺🇸</span>
+            <span id="code-from">USD</span>
+            <span class="arrow">▾</span>
+          </button>
+        </div>
+        <div class="amount-pills" id="amount-pills" aria-label="Tezkor summa qoʻshish">
+          <button type="button" class="amount-pill" data-amount="100">+100</button>
+          <button type="button" class="amount-pill" data-amount="500">+500</button>
+          <button type="button" class="amount-pill" data-amount="1000">+1,000</button>
+        </div>
+      </div>
+
+      <div class="swap-wrapper">
+        <button id="swap-btn" type="button" title="Almashtirish (Ctrl+S)">⇅</button>
+      </div>
+
+      <div class="input-card">
+        <div class="card-top">
+          <label for="amount-to" data-i18n="convertedAmount">Konvertatsiya natijasi</label>
+          <span id="name-to" class="ccy-fullname">Oʻzbekiston soʻmi</span>
+        </div>
+        <div class="field-row">
+          <input type="text" id="amount-to" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+          <button type="button" class="currency-selector" id="btn-to">
+            <span id="flag-to">🇺🇿</span>
+            <span id="code-to">UZS</span>
+            <span class="arrow">▾</span>
+          </button>
+        </div>
+        <button id="banknote-btn" class="banknote-btn hidden" type="button">💵 <span data-i18n="banknotes">Kupyuralar</span></button>
+      </div>
+    </div>
+
+    <!-- Kurs ma'lumoti va Nusxalash -->
+    <div class="rate-info">
+      <div class="rate-left">
+        <span id="unit-rate">1 USD = ... UZS</span>
+        <span id="rate-diff" class="diff-badge">0.00</span>
+      </div>
+      <div class="rate-actions">
+        <div class="spread-control" role="group" aria-label="Bank komissiyasi">
+          <span data-i18n="commission">Komissiya</span>
+          <div class="spread-options">
+            <button type="button" class="spread-option active" data-spread="0" aria-pressed="true">0%</button>
+            <button type="button" class="spread-option" data-spread="0.005" aria-pressed="false">+0.5%</button>
+            <button type="button" class="spread-option" data-spread="0.01" aria-pressed="false">+1%</button>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button id="copy-btn" class="copy-btn" type="button" title="Natijani nusxalash" data-i18n="copy">📋 Nusxalash</button>
+          <button id="share-btn" class="copy-btn" type="button" title="Natijani ulashish" data-i18n="share">📤 Ulashish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 kunlik dinamika grafigi -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <span id="chart-title">USD / UZS — Oxirgi 7 kunlik dinamika</span>
+        <div class="chart-periods" role="group" aria-label="Grafik davri">
+          <button type="button" class="period-option active" data-days="7" aria-pressed="true">7K</button>
+          <button type="button" class="period-option" data-days="14" aria-pressed="false">14K</button>
+          <button type="button" class="period-option" data-days="30" aria-pressed="false">30K</button>
+        </div>
+      </div>
+      <div class="chart-wrapper">
+        <canvas id="rateChart"></canvas>
+      </div>
+      <div id="chart-stats" class="chart-stats" aria-live="polite"></div>
+    </div>
+
+    <section class="watchlist-card" aria-labelledby="watchlist-title">
+      <h2 id="watchlist-title" class="watchlist-title" data-i18n="watchlist">Jonli valyuta ekvivalentlari</h2>
+      <div id="watchlist" class="watchlist" aria-live="polite"></div>
+    </section>
+
+    <section class="history-card" aria-labelledby="history-title">
+      <div class="history-header">
+        <h2 id="history-title" class="watchlist-title" data-i18n="historyTitle">Oxirgi hisob-kitoblar</h2>
+        <button id="clear-history" class="text-btn" type="button" data-i18n="clear">Tozalash</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+
+    <!-- Klaviatura yorliqlari eslatmasi -->
+    <footer class="app-footer">
+      <span data-i18n="shortcutSwap">⌨️ Alt + S: Almashtirish</span>
+      <span>•</span>
+      <span data-i18n="shortcutCopy">Alt + C: Nusxalash</span>
+    </footer>
+  </div>
+
+  <!-- Qidiruvli Valyuta Tanlash Modali -->
+  <div id="currency-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 data-i18n="selectCurrency">Valyutani tanlang</h3>
+        <button id="close-modal" class="icon-btn">✕</button>
+      </div>
+      <input type="text" id="currency-search" placeholder="Valyuta kodi yoki nomini yozing (masalan: EUR, Yevro)..." />
+      <ul id="currency-list" class="currency-list"></ul>
+    </div>
+  </div>
+
+  <div id="banknote-modal" class="modal hidden">
+    <div class="modal-content banknote-modal-content">
+      <div class="modal-header">
+        <h3 data-i18n="banknoteTitle">Kupyuralar taqsimoti</h3>
+        <button id="close-banknote-modal" class="icon-btn" type="button" aria-label="Yopish">✕</button>
+      </div>
+      <p id="banknote-total" class="banknote-total"></p>
+      <ul id="banknote-list" class="banknote-list"></ul>
+      <p id="banknote-remainder" class="banknote-remainder"></p>
+    </div>
+  </div>
+
+  <!-- Bildirishnoma (Toast) -->
+  <div id="toast" class="toast">Nusxalandi!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "UZS Pro — Valyuta Konverteri",
+  "short_name": "UZS Pro",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eef2ff",
+  "theme_color": "#2563eb",
+  "icons": []
+}
