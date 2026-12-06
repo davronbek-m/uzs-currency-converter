@@ -2,7 +2,7 @@
 
 O‘zbekiston Respublikasi Markaziy bankining (CBU) ochiq API ma'lumotlari asosida ishlovchi, zamonaviy **FinTech** dizaynga ega jonli valyuta konverteri va analitik veb-ilova.
 
-🔗 **Jonli Demo:** [https://USERNAME.github.io/uzs-currency-converter/](https://USERNAME.github.io/uzs-currency-converter/)
+🔗 **Jonli Demo:** [https://davronbek-m.github.io/uzs-currency-converter/](https://davronbek-m.github.io/uzs-currency-converter/)
 
 ---
 
@@ -26,6 +26,6 @@ O‘zbekiston Respublikasi Markaziy bankining (CBU) ochiq API ma'lumotlari asosi
 ## 🚀 Ishga tushirish
 
 ```bash
-git clone [https://github.com/USERNAME/uzs-currency-converter.git](https://github.com/USERNAME/uzs-currency-converter.git)
+git clone [https://github.com/davronbek-m/uzs-currency-converter.git](https://github.com/davronbek-m/uzs-currency-converter.git)
 cd uzs-currency-converter
 # index.html faylini brauzerda yoki VS Code Live Server orqali oching
